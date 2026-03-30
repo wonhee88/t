@@ -1,0 +1,251 @@
+:root {
+    --bg-color: #ffd1dc; /* 파스텔 핑크 */
+    --text-dark: #333;
+    
+    /* 매우 유치하고 화려한 버튼 색상들 */
+    --c2: #ff6b6b; /* 빨강 */
+    --c3: #ffb732; /* 주황 */
+    --c4: #fbc531; /* 노랑 */
+    --c5: #4cd137; /* 초록 */
+    --c6: #00a8ff; /* 파랑 */
+    --c7: #9c88ff; /* 보라 */
+    --c8: #e84118; /* 다홍 */
+    --c9: #8c7ae6; /* 진보라 */
+    --c-rand: #e1b12c; /* 무지개 컨셉 베이스 */
+    
+    --shadow-bold: 0 8px 0 rgba(0,0,0,0.2);
+    --shadow-active: 0 2px 0 rgba(0,0,0,0.2);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Jua', sans-serif;
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-dark);
+    overflow: hidden; /* 꽃가루가 스크롤을 만들지 않도록 */
+}
+
+.app-container {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 30px;
+    padding: 30px;
+    width: 95%;
+    max-width: 600px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    text-align: center;
+    position: relative;
+    border: 8px solid #fff;
+}
+
+/* 헤더 & 타이틀 */
+header h1 {
+    font-size: 2.5rem;
+    color: #ff4757;
+    text-shadow: 2px 2px 0 #fff, 4px 4px 0 rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.bounce-title {
+    animation: jellyBounce 2s infinite ease-in-out;
+}
+
+h2 {
+    font-size: 1.8rem;
+    color: #2f3542;
+    margin-bottom: 20px;
+}
+
+/* 화면 전환 */
+.screen {
+    display: none;
+    animation: fadeInScale 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.screen.active {
+    display: block;
+}
+
+/* 단 선택 버튼 그리드 */
+.dan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 15px;
+}
+
+button {
+    font-family: 'Jua', sans-serif;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: transform 0.1s, box-shadow 0.1s;
+    user-select: none;
+}
+
+.dan-btn {
+    font-size: 2rem;
+    padding: 20px 10px;
+    border-radius: 20px;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+    box-shadow: var(--shadow-bold);
+    position: relative;
+    top: 0;
+}
+
+.dan-btn:active, .answer-btn:active {
+    box-shadow: var(--shadow-active);
+    top: 6px;
+}
+
+.dan-btn:hover, .answer-btn:hover {
+    transform: scale(1.05);
+}
+
+/* 버튼 색상 할당 */
+.c2 { background-color: var(--c2); }
+.c3 { background-color: var(--c3); }
+.c4 { background-color: var(--c4); }
+.c5 { background-color: var(--c5); }
+.c6 { background-color: var(--c6); }
+.c7 { background-color: var(--c7); }
+.c8 { background-color: var(--c8); }
+.c9 { background-color: var(--c9); }
+.random {
+    background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+    color: #333;
+    grid-column: 1 / -1; /* 마지막 버튼 가로 꽉 차게 */
+}
+
+/* ---------------- 게임 화면 ---------------- */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 4px dashed #ddd;
+    padding-bottom: 10px;
+}
+
+.back-btn {
+    font-size: 1.2rem;
+    padding: 8px 15px;
+    background: #ff7f50;
+    color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 0 #cc6640;
+}
+.back-btn:active { top: 4px; box-shadow: 0 0px 0 #cc6640; }
+
+.score-board {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ff6b81;
+}
+
+.question-container {
+    background: #f1f2f6;
+    border-radius: 20px;
+    padding: 40px 20px;
+    margin-bottom: 30px;
+    border: 5px solid #a4b0be;
+    box-shadow: inset 0 5px 10px rgba(0,0,0,0.05);
+}
+
+#question-text {
+    font-size: 4rem;
+    color: #2f3542;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+/* 정답 버튼들 */
+.answers-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.answer-btn {
+    font-size: 3rem;
+    padding: 20px;
+    background: #7bed9f;
+    color: #2ed573;
+    color: white;
+    border-radius: 25px;
+    box-shadow: 0 8px 0 #2ed573;
+    position: relative;
+    top: 0;
+}
+
+/* 랜덤 색상 클래스들 (JS에서 부여) */
+.ans-c1 { background: #ff4757; box-shadow: 0 8px 0 #c0392b; }
+.ans-c2 { background: #1e90ff; box-shadow: 0 8px 0 #2980b9; }
+.ans-c3 { background: #ffa502; box-shadow: 0 8px 0 #e67e22; }
+.ans-c4 { background: #2ed573; box-shadow: 0 8px 0 #27ae60; }
+
+/* 피드백 메시지 */
+.feedback-msg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 4rem;
+    color: #ffeb3b;
+    text-shadow: 4px 4px 0 #ff5252, -2px -2px 0 #000;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.feedback-msg.hidden {
+    display: none;
+}
+
+/* ---------------- 애니메이션 모음 ---------------- */
+
+@keyframes jellyBounce {
+    0%, 100% { transform: scale(1, 1); }
+    25% { transform: scale(1.05, 0.95); }
+    50% { transform: scale(0.95, 1.05); }
+    75% { transform: scale(1.02, 0.98); }
+}
+
+@keyframes fadeInScale {
+    0% { opacity: 0; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    70% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+}
+.pop-in { animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-10px) rotate(-5deg); }
+    40%, 80% { transform: translateX(10px) rotate(5deg); }
+}
+.shake { animation: shake 0.4s ease-in-out; }
+
+@keyframes flashCorrect {
+    0% { background-color: #fff; }
+    50% { background-color: #ffd700; transform: scale(1.1); }
+    100% { background-color: transparent; }
+}
+.correct-flash { animation: flashCorrect 0.6s ease-out; }
+
+/* 화면 폰 폭 줄였을때 (모바일) 반응형 */
+@media (max-width: 480px) {
+    .dan-grid { grid-template-columns: repeat(2, 1fr); }
+    #question-text { font-size: 3rem; }
+    .answer-btn { font-size: 2rem; padding: 15px; }
+}

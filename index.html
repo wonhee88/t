@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨천재들의 구구단 대모험✨</title>
+    <!-- 구글 폰트 Jua 적용 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+    <!-- 커스텀 스타일 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 타이틀 씬 -->
+        <header>
+            <h1 class="bounce-title">🌈우주 최강 구구단 대작전🚀</h1>
+        </header>
+
+        <!-- 메뉴 화면 (단 선택) -->
+        <section id="menu-screen" class="screen active">
+            <h2>어떤 단에 도전할까?😎</h2>
+            <div class="dan-grid">
+                <button class="dan-btn c2" onclick="startGame(2)">2단</button>
+                <button class="dan-btn c3" onclick="startGame(3)">3단</button>
+                <button class="dan-btn c4" onclick="startGame(4)">4단</button>
+                <button class="dan-btn c5" onclick="startGame(5)">5단</button>
+                <button class="dan-btn c6" onclick="startGame(6)">6단</button>
+                <button class="dan-btn c7" onclick="startGame(7)">7단</button>
+                <button class="dan-btn c8" onclick="startGame(8)">8단</button>
+                <button class="dan-btn c9" onclick="startGame(9)">9단</button>
+                <button class="dan-btn random" onclick="startGame('random')">랜덤 믹스!💣</button>
+            </div>
+        </section>
+
+        <!-- 게임 화면 (퀴즈) -->
+        <section id="game-screen" class="screen hidden">
+            <div class="game-header">
+                <button class="back-btn" onclick="showMenu()">🏠 뒤로</button>
+                <h3 id="current-dan-title">도전 중!</h3>
+                <div class="score-board">💯점수: <span id="score">0</span></div>
+            </div>
+            
+            <div class="question-container">
+                <div id="question-text" class="pop-in">3 x 4 = ?</div>
+            </div>
+
+            <div class="answers-grid">
+                <button class="answer-btn" id="ans-0" onclick="checkAnswer(0)">10</button>
+                <button class="answer-btn" id="ans-1" onclick="checkAnswer(1)">12</button>
+                <button class="answer-btn" id="ans-2" onclick="checkAnswer(2)">14</button>
+                <button class="answer-btn" id="ans-3" onclick="checkAnswer(3)">15</button>
+            </div>
+            
+            <!-- 피드백 메시지 (정답/오답) -->
+            <div id="feedback-msg" class="feedback-msg hidden">정답!! 엄청나! 🎉</div>
+        </section>
+    </div>
+
+    <!-- 터지는 꽃가루 효과를 위한 외부 라이브러리 -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
